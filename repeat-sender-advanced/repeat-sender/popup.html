@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--line:#26314b;--muted:#9aa8c4;--text:#f4f6ff;--accent:#8b7bff;--accent2:#6557e8;--good:#48d6a0;--danger:#ff6d83}
+*{box-sizing:border-box}body{margin:0;width:360px;padding:18px;background:radial-gradient(ellipse at top right,#252052 0,transparent 48%),var(--bg);color:var(--text);font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.header{display:flex;align-items:center;gap:11px;margin-bottom:17px}.logo{width:42px;height:42px;border-radius:13px;box-shadow:0 8px 24px #6557e844}.title{font-size:17px;font-weight:750;letter-spacing:-.35px}.subtitle{font-size:11px;color:var(--muted);margin-top:2px}.pill{margin-left:auto;font-size:10px;font-weight:700;color:#b9b0ff;background:#6557e822;border:1px solid #8275ff44;padding:5px 8px;border-radius:99px}
+.card{background:#11182aee;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 12px 32px #0002}.section-title{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.1px;color:#aeb9d1;margin:0 0 9px}label{display:block;font-size:12px;color:#d5dcef;margin:11px 0 6px}textarea,input{width:100%;background:#0b1222;color:var(--text);border:1px solid #2b3752;border-radius:10px;padding:10px 11px;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}textarea{resize:vertical;min-height:76px;line-height:1.5}textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7bff20}textarea::placeholder{color:#64718d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{color:#7785a2;font-size:10px;margin-top:6px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}button{border:0;border-radius:10px;padding:11px 12px;font:700 12px inherit;font-size:12px;font-weight:750;cursor:pointer;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.08)}button:active{transform:scale(.98)}#start{background:linear-gradient(135deg,#9587ff,#6654e8);color:white;box-shadow:0 7px 18px #6654e833}#stop{background:#242e43;color:#e3e9f7;border:1px solid #34415d}.statusbox{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:10px 11px;border:1px solid #26324a;background:#0c1323;border-radius:11px;min-height:42px}.dot{width:7px;height:7px;flex:none;border-radius:50%;background:#65738f;margin-top:5px}.dot.active{background:var(--good);box-shadow:0 0 10px #48d6a077}.status{font-size:11px;color:#aebbd4}.foot{display:flex;justify-content:space-between;color:#697793;font-size:10px;margin:12px 2px 0}.warning{color:#e6c783}
+</style></head>
+<body>
+  <div class="header"><img class="logo" src="icons/icon48.png" alt=""><div><div class="title">Repeat Sender</div><div class="subtitle">Message automation · current tab</div></div><span class="pill">v1.1</span></div>
+  <div class="card">
+    <div class="section-title">Compose message</div>
+    <label for="msg">Message content</label>
+    <textarea id="msg" rows="3" maxlength="2000" placeholder="Write your message here…"></textarea>
+    <div class="hint">Make sure the correct conversation is open before starting.</div>
+    <div class="grid">
+      <div><label for="count">Number of sends</label><input id="count" type="number" min="1" max="1000" value="5"></div>
+      <div><label for="delay">Interval (seconds)</label><input id="delay" type="number" min="1" max="3600" step="0.5" value="2"></div>
+    </div>
+    <div class="hint warning">Minimum interval: 1 second. Use responsibly to avoid unwanted spam.</div>
+    <div class="actions"><button id="start">▶ &nbsp; Start sending</button><button id="stop">■ &nbsp; Stop</button></div>
+    <div class="statusbox"><span class="dot" id="dot"></span><div class="status" id="status" role="status" aria-live="polite">Ready. Open a supported chat and click into its message box.</div></div>
+  </div>
+  <div class="foot"><span>Discord · WhatsApp · Telegram · more</span><span>Quick stop available</span></div>
+  <script src="popup.js"></script>
+</body></html>
